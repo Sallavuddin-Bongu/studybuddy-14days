@@ -1,25 +1,139 @@
 # StudyBuddy – AI-Powered Learning Assistant
 
-An AI-powered learning assistant built as part of a 14-Day AI Challenge. StudyBuddy helps students understand academic topics, summarize learning materials, generate revision notes, and improve their learning experience using Large Language Models (LLMs).
+An AI-powered learning assistant built as part of a 14-Day AI Challenge. StudyBuddy helps students understand concepts, generate revision notes, create flashcards, and practice quizzes using Large Language Models (LLMs).
 
-## Project Goals
+## Project Overview
+
+StudyBuddy aims to make learning easier through AI-powered features:
 
 - Explain complex topics in simple language.
-- Generate summaries and revision notes.
-- Create quizzes and practice questions.
-- Answer questions using learning materials.
-- Explore LLMs, prompt engineering, and AI workflows.
+- Generate concise revision notes.
+- Create flashcards for active recall.
+- Generate multiple-choice quizzes.
+- Support different learning levels.
+- Help students revise efficiently.
 
-## Tech Stack
+## Technologies Used
 
 - Python
 - LangChain
-- Gemini API
+- LangChain Core
+- Pydantic
 - Groq API
 - Ollama
-- Git and GitHub
+- Qwen 2.5 (1.5B)
+- Google Gemini API
+- python-dotenv
 
-## Repository Structure
+## 14-Day Challenge Progress
+
+### Day 1 – Understanding Generative AI
+
+**Topics learned:**
+- Artificial Intelligence (AI)
+- Machine Learning (ML)
+- Deep Learning (DL)
+- Generative AI
+- AI hallucinations
+
+**Tasks completed:**
+- Created an AI/ML/DL/GenAI relationship diagram.
+- Tested an AI hallucination example.
+- Created the GitHub repository.
+- Documented learning resources.
+
+### Day 2 – Connecting to an LLM
+
+**Topics learned:**
+- Large Language Models (LLMs)
+- API integration
+- System prompts
+- Temperature and model behavior
+- Environment variables
+
+**Tasks completed:**
+- Connected StudyBuddy to Google Gemini.
+- Configured API keys using `.env`.
+- Created `.env.example`.
+- Added `.gitignore`.
+- Tested different AI personalities:
+  - Patient Teacher
+  - Strict Examiner
+  - Cricket Friend
+
+### Day 3 – Comparing LLM Providers
+
+**Topics learned:**
+- Cloud-based LLMs
+- Local LLMs
+- Model performance
+- Response quality and latency
+
+**Tasks completed:**
+- Integrated Groq.
+- Installed and tested Ollama.
+- Downloaded Qwen 2.5 (1.5B).
+- Created a reusable LLM wrapper.
+- Compared different models.
+
+**Benchmark Results**
+
+| Model | Average Response Time | Quality Rating |
+|---|---:|---:|
+| Groq Large – GPT-OSS 120B | 2.09 seconds | 5/5 |
+| Groq Small – GPT-OSS 20B | 1.53 seconds | 5/5 |
+| Ollama – Qwen 2.5 (1.5B) | 26.52 seconds | 4/5 |
+
+*Quality ratings are based on my own testing.*
+
+### Day 4 – Building LLM Chains
+
+**Topics learned:**
+- LangChain
+- Prompt templates
+- RunnableLambda
+- RunnablePassthrough
+- Sequential workflows
+- Chains vs Agents
+
+**Tasks completed:**
+- Created `explain_chain`.
+- Created `revision_chain`.
+- Combined them into `study_chain`.
+- Tested the chains with:
+  - Neural Networks
+  - Operating Systems
+  - Database Management Systems
+
+### Day 5 – Structured Outputs: Flashcards and Quiz Generation
+
+**Topics learned:**
+- Structured AI outputs
+- Pydantic models
+- JSON validation
+- Flashcard generation
+- Quiz generation
+
+**Tasks completed:**
+- Created Pydantic schemas for flashcards and quizzes.
+- Generated exactly five flashcards for a given topic.
+- Generated three multiple-choice questions.
+- Added four options to each question.
+- Validated the correct answer index between 0 and 3.
+- Built an interactive terminal quiz.
+- Implemented automatic score calculation.
+
+**Day 5 Test Result**
+
+| Feature | Result |
+|---|---|
+| Flashcards generated | 5 |
+| Quiz questions generated | 3 |
+| Options per question | 4 |
+| Terminal quiz | Successful |
+| Score tracking | Successful |
+
+## Project Structure
 
 ```text
 studybuddy-14days/
@@ -28,90 +142,26 @@ studybuddy-14days/
 │   ├── day01.md
 │   ├── day02.md
 │   ├── day03.md
-│   └── day04.md
-│
-├── data/
-│   └── sources.md
+│   ├── day04.md
+│   └── day05.md
 │
 ├── studybuddy/
 │   ├── __init__.py
 │   ├── llm.py
-│   └── chains.py
+│   ├── chains.py
+│   └── schemas.py
 │
-├── .env.example
-├── .gitignore
+├── data/
+│   └── sources.md
+│
 ├── main.py
 ├── requirements.txt
+├── .env.example
+├── .gitignore
 └── README.md
 ```
 
-## 14-Day Challenge Progress
-
-### Day 1 – Understanding AI and LLMs
-- Learned the differences between AI, ML, DL, and Generative AI.
-- Explored how Large Language Models work.
-- Performed an AI hallucination experiment.
-- Created the public GitHub repository.
-- Documented learning resources.
-
-### Day 2 – Connecting to an LLM
-- Connected StudyBuddy to the Gemini API.
-- Used environment variables to protect API keys.
-- Experimented with different system prompts:
-  - Patient Teacher
-  - Strict Examiner
-  - Cricket Friend
-- Explored how system prompts influence AI responses.
-
-### Day 3 – Comparing LLM Providers
-- Integrated Groq and Ollama.
-- Tested different models:
-  - Groq Large: `openai/gpt-oss-120b`
-  - Groq Small: `openai/gpt-oss-20b`
-  - Ollama Local: `qwen2.5:1.5b`
-- Compared response quality and execution speed.
-
-| Model | Average Response Time | Quality |
-|---|---:|---:|
-| Groq Large | 2.09 seconds | 5/5 |
-| Groq Small | 1.53 seconds | 5/5 |
-| Ollama Local | 26.52 seconds | 4/5 |
-
-**Selected Model:** Groq Small, based on the fastest average response time and a 5/5 quality rating in my tests.
-
-### Day 4 – Building LLM Chains
-- Built `explain_chain` using LangChain.
-- Built `study_chain` as a two-step workflow.
-- Used `ChatPromptTemplate`, `RunnableLambda`, and `RunnablePassthrough`.
-- Used `.batch()` to process multiple academic topics.
-- Generated three revision points from each explanation.
-
-**Topics Tested:**
-1. Neural Networks
-2. Operating Systems
-3. Database Management Systems
-
-**Workflow:**
-
-```text
-Input Topic
-    |
-    v
-Explain Chain
-    |
-    v
-Generate Explanation
-    |
-    v
-Revision Chain
-    |
-    v
-Three Revision Points
-```
-
-**Key Learning:** A workflow follows predefined steps, whereas an agent can decide which actions and tools to use based on the task.
-
-## Setup and Installation
+## Installation and Setup
 
 ### 1. Clone the repository
 
@@ -126,10 +176,12 @@ cd studybuddy-14days
 python -m venv .venv
 ```
 
-### 3. Activate the environment (Windows)
+### 3. Activate the environment
+
+Windows PowerShell:
 
 ```powershell
-.venv\Scripts\activate
+.venv\Scripts\Activate.ps1
 ```
 
 ### 4. Install dependencies
@@ -140,35 +192,45 @@ pip install -r requirements.txt
 
 ### 5. Configure environment variables
 
-Copy `.env.example` to `.env` and add your API keys.
+Create a `.env` file using `.env.example` as a reference.
 
-Never upload your `.env` file to GitHub.
+For Ollama:
 
-### 6. Run the project
+```env
+LLM_PROVIDER=ollama
+```
+
+For Groq:
+
+```env
+LLM_PROVIDER=groq
+GROQ_API_KEY=your_groq_api_key
+```
+
+Never upload your `.env` file or API keys to GitHub.
+
+### 6. Run the application
 
 ```bash
 python main.py
 ```
 
-## Learning Outcomes
+For local Ollama usage, make sure Ollama is installed and the required model is available:
 
-- Understanding LLM fundamentals.
-- Connecting multiple LLM providers.
-- Prompt engineering and system messages.
-- Comparing model performance.
-- Building reusable LangChain workflows.
-- Using Git and GitHub for project development.
+```bash
+ollama pull qwen2.5:1.5b
+```
 
-## Developer
+## GitHub Repository
 
-**B. Sallavuddin**
+[StudyBuddy – 14-Day AI Challenge](https://github.com/Sallavuddin-Bongu/studybuddy-14days)
 
-B.Tech – Computer Science and Engineering (Data Science)
+## Learning Journey
 
-GitHub: [Sallavuddin-Bongu](https://github.com/Sallavuddin-Bongu)
+This project is being developed step by step as part of a 14-Day AI Challenge.
 
-## Challenge Progress
+Each day focuses on learning a new AI concept and implementing it through practical coding.
 
-**Completed: Day 1 – Day 4**
+**More features and improvements coming soon!**
 
-More updates coming as the StudyBuddy project develops!
+#GenerativeAI #Python #LangChain #Pydantic #AIProjects #BuildInPublic
