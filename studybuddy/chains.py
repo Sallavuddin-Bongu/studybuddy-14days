@@ -143,3 +143,21 @@ Requirements:
     cleaned_response = clean_json_response(response)
 
     return QuizQuestionSet.model_validate_json(cleaned_response)
+
+def summarize_text(text):
+    prompt = f"""
+Summarize the following document.
+
+Include:
+1. Main topic
+2. Important points
+3. Key takeaways
+
+Document:
+{text}
+"""
+
+    return llm.generate(
+        prompt,
+        "You are a helpful document summarization assistant."
+    )
