@@ -31,6 +31,12 @@ class LLM:
             data = json.dumps({
                 "model": self.model,
                 "stream": False,
+                "options": {
+                    "temperature": 0.2,
+                    "num_predict":250,
+                    "num_ctx": 2048,
+                    "num_thread": 8
+                },
                 "messages": [
                     {"role": "system", "content": system_message},
                     {"role": "user", "content": prompt}
@@ -43,7 +49,7 @@ class LLM:
                 headers={"Content-Type": "application/json"}
             )
 
-            with urllib.request.urlopen(request) as response:
+            with urllib.request.urlopen(request, timeout=180) as response:
                 result = json.loads(response.read().decode("utf-8"))
 
             return result["message"]["content"]
@@ -59,7 +65,7 @@ def get_llm(provider=None, model=None):
         model = model or "openai/gpt-oss-120b"
 
     elif provider == "ollama":
-        model = model or "qwen2.5:1.5b"
+        model = model or os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b")
 
     else:
         raise ValueError("Unsupported LLM provider. Use groq or ollama.")
