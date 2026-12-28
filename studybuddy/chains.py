@@ -1,4 +1,6 @@
+
 import re
+
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda, RunnablePassthrough
 
@@ -144,6 +146,9 @@ Requirements:
 
     return QuizQuestionSet.model_validate_json(cleaned_response)
 
+
+# DAY 6
+
 def summarize_text(text):
     prompt = f"""
 Summarize the following document.
@@ -153,6 +158,9 @@ Include:
 2. Important points
 3. Key takeaways
 
+Use only the information in the document.
+Do not add unsupported facts.
+
 Document:
 {text}
 """
@@ -160,4 +168,37 @@ Document:
     return llm.generate(
         prompt,
         "You are a helpful document summarization assistant."
+    )
+
+
+# DAY 8
+
+def summarise_chain(documents):
+    if not documents:
+        return "No documents found to summarize."
+
+    content = "\n\n".join(
+        document.page_content for document in documents
+    )
+
+    prompt = f"""
+Summarize the following study notes.
+
+Include:
+1. Main topic
+2. Important concepts
+3. Key points
+4. Final takeaways
+
+Use only the information provided.
+Do not invent facts.
+Avoid unnecessary repetition.
+
+STUDY NOTES:
+{content[:6000]}
+"""
+
+    return llm.generate(
+        prompt,
+        "You are an accurate study notes summarization assistant."
     )

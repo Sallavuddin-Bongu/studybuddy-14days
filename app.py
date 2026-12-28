@@ -1,7 +1,14 @@
 
 import streamlit as st
 
-from studybuddy.chains import study_chain, make_flashcards, llm
+from studybuddy.chains import (
+    study_chain,
+    make_flashcards,
+    summarise_chain,
+    llm
+)
+
+from studybuddy.loaders import load_all
 
 
 st.set_page_config(
@@ -63,8 +70,20 @@ if "messages" not in st.session_state:
 
 # ---------- SIDEBAR ----------
 
-st.sidebar.title("Study Tools")
+# Day 8 - Summarise Notes
 
+if st.sidebar.button("📚 Summarise my notes", use_container_width=True):
+    try:
+        with st.spinner("Loading and summarising your notes..."):
+            documents = load_all("data")
+            summary = summarise_chain(documents)
+
+        st.subheader("📚 Your Notes Summary")
+        st.write(f"Documents loaded: {len(documents)}")
+        st.write(summary)
+
+    except Exception as e:
+        st.error(f"Summarization failed: {e}")
 persona = st.sidebar.selectbox(
     "Choose AI Personality",
     list(personas.keys())

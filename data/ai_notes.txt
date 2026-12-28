@@ -1,0 +1,13 @@
+Artificial Intelligence
+
+Artificial Intelligence (AI) is a branch of computer science that focuses on building systems capable of performing tasks that normally require human intelligence.
+
+Machine Learning is a subset of AI that enables computers to learn patterns from data.
+
+Deep Learning is a subset of Machine Learning that uses artificial neural networks with multiple layers.
+
+Generative AI creates new content such as text, images, audio and code.
+
+Large Language Models are AI models trained on large amounts of text to understand and generate human language.
+
+Applications of AI include healthcare, education, banking, transportation and cybersecurity.
