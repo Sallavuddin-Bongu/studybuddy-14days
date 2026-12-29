@@ -1,121 +1,100 @@
 # 📚 StudyBuddy – AI-Powered Learning Assistant
 
-**StudyBuddy** is an AI-powered learning assistant designed to help students understand concepts, revise topics, generate flashcards and quizzes, and summarize study materials using Generative AI.
+An AI-powered learning assistant built with Python, LangChain, and Large Language Models (LLMs). StudyBuddy helps students understand topics, revise concepts, generate flashcards and quizzes, and summarize study materials.
 
-Built with Python, LangChain, Ollama and Streamlit as part of a **14-Day AI Challenge**.
+## 🚀 Project Overview
 
-## 🚀 Features
+StudyBuddy is a personal AI study companion designed to make learning easier and more interactive.
+
+### ✨ Features
 
 - AI-powered topic explanations
-- Multiple AI personalities
-- LLM provider integration
-- Reusable LangChain chains
+- Multiple AI teaching personalities
+- Study and revision chains
 - Structured flashcard generation
 - Multiple-choice quiz generation
 - PDF text extraction and summarization
-- Interactive Streamlit application
-- Chat history and caching
-- PDF and text document loading
-- AI-powered study notes summarization
+- Streamlit-based interactive interface
+- PDF, TXT, and web document loading experiments
+- Document chunking and text embeddings
+- Semantic similarity using cosine similarity
+
+## 📅 14-Day AI Challenge Progress
+
+### ✅ Day 1 – AI Fundamentals
+- Learned AI, Machine Learning, Deep Learning, and Generative AI.
+- Explored AI hallucinations.
+- Created the GitHub repository.
+- Documented AI fundamentals.
+
+### ✅ Day 2 – Connect to an LLM
+- Connected to the Gemini API.
+- Used environment variables to protect API keys.
+- Experimented with system prompts.
+- Tested different AI personalities.
+
+### ✅ Day 3 – Compare LLM Providers
+- Explored Groq and Ollama.
+- Compared model speed and response quality.
+- Built a reusable LLM wrapper.
+- Selected Ollama for local model execution.
+
+### ✅ Day 4 – LangChain Basics
+- Learned LangChain fundamentals.
+- Created explanation, revision, and study chains.
+- Used reusable LCEL pipelines.
+- Tested different academic topics.
+
+### ✅ Day 5 – Structured Outputs
+- Implemented Pydantic schemas.
+- Generated five structured flashcards.
+- Generated three multiple-choice questions.
+- Tested quiz scoring.
+
+### ✅ Day 6 – PDF Summarization
+- Installed and explored PyPDF.
+- Extracted text from PDF documents.
+- Built a PDF summarization function.
+- Tested summarization using study materials.
+
+### ✅ Day 7 – Streamlit Interface
+- Created an interactive Streamlit application.
+- Added chat functionality and conversation history.
+- Integrated topic explanations and flashcards.
+- Added different teaching personalities.
+
+### ✅ Day 8 – Document Loaders and Summarization
+- Loaded PDF, TXT, and web documents.
+- Explored Stuff and Map-Reduce summarization approaches.
+- Created reusable document loading functionality.
+- Integrated a study notes summarization feature into Streamlit.
+
+### ✅ Day 9 – Text Splitting and Embeddings
+- Experimented with chunk sizes of 300, 1000, and 2000 characters.
+- Compared document chunk counts.
+- Generated embeddings using `all-MiniLM-L6-v2`.
+- Calculated cosine similarity between six sentences.
+- Implemented reusable document splitting and embedding functions.
+- Selected 1000 characters as the initial chunk size.
 
 ## 🛠️ Technologies Used
 
-- Python
-- LangChain
-- Ollama
-- Gemini API
-- Groq API
-- Pydantic
-- Streamlit
-- PyPDF
-- LangChain Community
-- BeautifulSoup
-- Requests
-- Git and GitHub
+| Category | Technologies |
+|---|---|
+| Language | Python |
+| LLM Providers | Gemini, Groq, Ollama |
+| Local Model | Qwen 2.5 1.5B |
+| AI Framework | LangChain |
+| Structured Outputs | Pydantic |
+| Embeddings | Sentence Transformers |
+| Embedding Model | all-MiniLM-L6-v2 |
+| Document Processing | PyPDF, LangChain Community |
+| Similarity | NumPy |
+| User Interface | Streamlit |
+| Environment Management | Python Virtual Environment, dotenv |
+| Version Control | Git and GitHub |
 
-# 📅 14-Day AI Challenge Progress
-
-## Day 1 – AI Fundamentals
-
-- Learned the fundamentals of Artificial Intelligence.
-- Understood the differences between AI, Machine Learning, Deep Learning and Generative AI.
-- Created a diagram explaining the relationship between AI, ML and DL.
-- Experimented with AI hallucinations.
-- Created the GitHub repository and initial project documentation.
-
-## Day 2 – Connect to an LLM
-
-- Connected an LLM using the Gemini API.
-- Learned how to use API keys securely with environment variables.
-- Implemented system prompts.
-- Experimented with different AI personalities:
-  - Patient Teacher
-  - Strict Examiner
-  - Cricket Friend
-- Created a reusable LLM connection.
-
-## Day 3 – Compare LLM Providers
-
-- Explored different LLM providers.
-- Tested Groq and Ollama.
-- Compared response speed and output quality.
-- Experimented with different models.
-- Created a reusable LLM wrapper in `studybuddy/llm.py`.
-
-## Day 4 – LangChain Basics
-
-- Learned how LangChain chains work.
-- Implemented reusable prompt templates.
-- Created an explanation chain.
-- Created a revision chain.
-- Combined multiple chains using `RunnablePassthrough`.
-- Tested the study chain with different academic topics.
-
-## Day 5 – Structured Outputs
-
-- Learned how to generate structured AI responses.
-- Integrated Pydantic models.
-- Created flashcard schemas.
-- Generated exactly five flashcards for a given topic.
-- Created multiple-choice quiz generation.
-- Generated three quiz questions with four options each.
-- Validated AI-generated JSON responses.
-
-## Day 6 – PDF Summarization
-
-- Learned how to extract text from PDF documents.
-- Integrated the PyPDF library.
-- Created `studybuddy/pdf_reader.py`.
-- Implemented an AI-powered document summarization function.
-- Generated summaries containing main topics, important points and key takeaways.
-- Tested PDF summarization using Ollama.
-
-## Day 7 – Build a Streamlit Application
-
-- Created an interactive StudyBuddy web application using Streamlit.
-- Integrated AI-powered chat functionality.
-- Added chat history.
-- Implemented topic explanation functionality.
-- Integrated flashcard generation.
-- Added different AI learning personalities.
-- Implemented caching to improve repeated-request performance.
-- Created a user-friendly interface for interacting with StudyBuddy.
-
-## Day 8 – Document Loaders and Summarization
-
-- Learned to load PDF, text and web documents using LangChain Community loaders.
-- Used `PyPDFLoader` to load PDF documents.
-- Used `TextLoader` to load text files.
-- Used `WebBaseLoader` to load web pages.
-- Extracted and inspected document metadata.
-- Compared Stuff and Map-Reduce summarization methods.
-- Created a reusable document loader in `studybuddy/loaders.py`.
-- Implemented `load_all(folder)` to load PDF and TXT files.
-- Added `summarise_chain(documents)` in `studybuddy/chains.py`.
-- Integrated the **Summarise my notes** button into the Streamlit application.
-- Successfully tested AI-powered summarization of study documents.
-
-# 📂 Project Structure
+## 📂 Project Structure
 
 ```text
 studybuddy-14days/
@@ -124,8 +103,9 @@ studybuddy-14days/
 ├── main.py
 ├── day06_main.py
 ├── day08_loader_test.py
-├── day08_summarization_test.py
 ├── day08_chain_test.py
+├── day09_embedding_test.py
+├── day09_kb_test.py
 │
 ├── studybuddy/
 │   ├── __init__.py
@@ -133,7 +113,8 @@ studybuddy-14days/
 │   ├── chains.py
 │   ├── schemas.py
 │   ├── pdf_reader.py
-│   └── loaders.py
+│   ├── loaders.py
+│   └── kb.py
 │
 ├── data/
 │   ├── ai_notes.txt
@@ -149,78 +130,91 @@ studybuddy-14days/
 │   ├── day05.md
 │   ├── day06.md
 │   ├── day07.md
-│   └── day08.md
+│   ├── day08.md
+│   └── day09.md
 │
 ├── requirements.txt
 ├── .env.example
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
-# ⚙️ Installation and Setup
+## ⚙️ Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Sallavuddin-Bongu/studybuddy-14days.git
 cd studybuddy-14days
 ```
 
-### 2. Create a virtual environment
+### 2. Create Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 3. Activate the virtual environment
+### 3. Activate Virtual Environment
 
-For Windows PowerShell:
+Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+### 4. Install Dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 5. Configure environment variables
+### 5. Configure Environment Variables
 
-Create a `.env` file using `.env.example`.
+Create a `.env` file and configure the required API keys and provider settings.
 
-Configure the required API keys or Ollama settings for your selected LLM provider.
+Never commit your `.env` file or expose API keys publicly.
 
-**Important:** Never upload your `.env` file or private API keys to GitHub.
-
-### 6. Run the application
+### 6. Run the Streamlit Application
 
 ```bash
 python -m streamlit run app.py
 ```
 
-# 🎯 Project Goal
+## 🧠 Day 9 Embedding Experiment
 
-The goal of StudyBuddy is to develop a practical AI-powered learning assistant that makes studying easier through Generative AI.
+**Embedding model:** `all-MiniLM-L6-v2`
 
-The application aims to help students:
+**Embedding dimensions:** 384
 
-- Understand difficult academic concepts.
-- Revise important topics.
-- Practice using AI-generated quizzes.
-- Learn through flashcards.
-- Summarize PDF and text-based study materials.
+Example cosine similarity results:
 
-# 👨‍💻 Developer
+| Sentence Pair | Similarity |
+|---|---:|
+| Machine Learning vs Deep Learning | 0.6323 |
+| AI vs Machine Learning | 0.5964 |
+| AI vs Deep Learning | 0.4796 |
+| Apples vs Football | 0.0073 |
+
+Related AI sentences generally achieved higher similarity scores than unrelated sentences.
+
+## 🎯 Project Goal
+
+To build a practical AI-powered learning assistant that combines LLMs, document processing, structured outputs, embeddings, and semantic search to improve the student learning experience.
+
+## 📈 Challenge Progress
+
+**9 / 14 Days Completed**
+
+Five more days of development and learning remain!
+
+## 👨‍💻 Developer
 
 **B. Sallavuddin**
 
 GitHub: [Sallavuddin-Bongu](https://github.com/Sallavuddin-Bongu)
 
-**Repository:** [StudyBuddy – 14 Days AI Challenge](https://github.com/Sallavuddin-Bongu/studybuddy-14days)
+Project Repository: [StudyBuddy – 14 Days AI Challenge](https://github.com/Sallavuddin-Bongu/studybuddy-14days)
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
-
-**Progress: 8/14 Days Completed**
+*Built with curiosity, consistency, and a passion for AI.*
