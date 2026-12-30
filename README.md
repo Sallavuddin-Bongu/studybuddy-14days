@@ -1,98 +1,65 @@
 # 📚 StudyBuddy – AI-Powered Learning Assistant
 
-An AI-powered learning assistant built with Python, LangChain, and Large Language Models (LLMs). StudyBuddy helps students understand topics, revise concepts, generate flashcards and quizzes, and summarize study materials.
+An AI-powered learning assistant built as part of a 14-Day AI Challenge. StudyBuddy helps students understand concepts, summarize study materials, generate flashcards, create quizzes, and retrieve relevant information from documents.
 
-## 🚀 Project Overview
+**Progress: 10/14 Days Completed 🚀**
 
-StudyBuddy is a personal AI study companion designed to make learning easier and more interactive.
+## 🎯 Project Goal
 
-### ✨ Features
+Build an intelligent learning assistant using Python, LangChain, LLMs, embeddings, and vector databases.
 
-- AI-powered topic explanations
-- Multiple AI teaching personalities
-- Study and revision chains
-- Structured flashcard generation
-- Multiple-choice quiz generation
-- PDF text extraction and summarization
-- Streamlit-based interactive interface
-- PDF, TXT, and web document loading experiments
-- Document chunking and text embeddings
-- Semantic similarity using cosine similarity
+## 📅 14-Day Challenge Progress
 
-## 📅 14-Day AI Challenge Progress
+| Day | Topic | Status |
+|---|---|---|
+| Day 01 | AI, ML, DL, GenAI Fundamentals and Hallucinations | ✅ Completed |
+| Day 02 | Gemini API and System Prompts | ✅ Completed |
+| Day 03 | LLM Providers – Ollama and Groq | ✅ Completed |
+| Day 04 | LangChain and Chains | ✅ Completed |
+| Day 05 | Structured Outputs using Pydantic | ✅ Completed |
+| Day 06 | PDF Reading and Summarization | ✅ Completed |
+| Day 07 | Streamlit Application | ✅ Completed |
+| Day 08 | Document Loaders – PDF, TXT and Web | ✅ Completed |
+| Day 09 | Text Splitting and Embeddings | ✅ Completed |
+| Day 10 | ChromaDB and Semantic Search | ✅ Completed |
+| Day 11 | Coming Soon | ⏳ Pending |
+| Day 12 | Coming Soon | ⏳ Pending |
+| Day 13 | Coming Soon | ⏳ Pending |
+| Day 14 | Final Project | ⏳ Pending |
 
-### ✅ Day 1 – AI Fundamentals
-- Learned AI, Machine Learning, Deep Learning, and Generative AI.
-- Explored AI hallucinations.
-- Created the GitHub repository.
-- Documented AI fundamentals.
+## ✨ Features
 
-### ✅ Day 2 – Connect to an LLM
-- Connected to the Gemini API.
-- Used environment variables to protect API keys.
-- Experimented with system prompts.
-- Tested different AI personalities.
-
-### ✅ Day 3 – Compare LLM Providers
-- Explored Groq and Ollama.
-- Compared model speed and response quality.
-- Built a reusable LLM wrapper.
-- Selected Ollama for local model execution.
-
-### ✅ Day 4 – LangChain Basics
-- Learned LangChain fundamentals.
-- Created explanation, revision, and study chains.
-- Used reusable LCEL pipelines.
-- Tested different academic topics.
-
-### ✅ Day 5 – Structured Outputs
-- Implemented Pydantic schemas.
-- Generated five structured flashcards.
-- Generated three multiple-choice questions.
-- Tested quiz scoring.
-
-### ✅ Day 6 – PDF Summarization
-- Installed and explored PyPDF.
-- Extracted text from PDF documents.
-- Built a PDF summarization function.
-- Tested summarization using study materials.
-
-### ✅ Day 7 – Streamlit Interface
-- Created an interactive Streamlit application.
-- Added chat functionality and conversation history.
-- Integrated topic explanations and flashcards.
-- Added different teaching personalities.
-
-### ✅ Day 8 – Document Loaders and Summarization
-- Loaded PDF, TXT, and web documents.
-- Explored Stuff and Map-Reduce summarization approaches.
-- Created reusable document loading functionality.
-- Integrated a study notes summarization feature into Streamlit.
-
-### ✅ Day 9 – Text Splitting and Embeddings
-- Experimented with chunk sizes of 300, 1000, and 2000 characters.
-- Compared document chunk counts.
-- Generated embeddings using `all-MiniLM-L6-v2`.
-- Calculated cosine similarity between six sentences.
-- Implemented reusable document splitting and embedding functions.
-- Selected 1000 characters as the initial chunk size.
+- AI-powered concept explanations.
+- Multiple AI personalities.
+- Study notes summarization.
+- Flashcard generation.
+- Quiz generation.
+- PDF document reading.
+- TXT and web document loading.
+- Text splitting and chunking.
+- Semantic embeddings.
+- Persistent ChromaDB vector storage.
+- Semantic document retrieval.
+- Similarity search and MMR retrieval.
+- Streamlit-based user interface.
 
 ## 🛠️ Technologies Used
 
-| Category | Technologies |
+| Technology | Purpose |
 |---|---|
-| Language | Python |
-| LLM Providers | Gemini, Groq, Ollama |
-| Local Model | Qwen 2.5 1.5B |
-| AI Framework | LangChain |
-| Structured Outputs | Pydantic |
-| Embeddings | Sentence Transformers |
-| Embedding Model | all-MiniLM-L6-v2 |
-| Document Processing | PyPDF, LangChain Community |
-| Similarity | NumPy |
-| User Interface | Streamlit |
-| Environment Management | Python Virtual Environment, dotenv |
-| Version Control | Git and GitHub |
+| Python | Main programming language |
+| Ollama | Local LLM execution |
+| Qwen 2.5 1.5B | Language model |
+| Gemini API | Cloud LLM experimentation |
+| LangChain | LLM application development |
+| Pydantic | Structured outputs |
+| Streamlit | Web application |
+| PyPDF | PDF processing |
+| Sentence Transformers | Text embeddings |
+| all-MiniLM-L6-v2 | Embedding model |
+| ChromaDB | Vector database |
+| Hugging Face | Pretrained model access |
+| Git and GitHub | Version control |
 
 ## 📂 Project Structure
 
@@ -102,10 +69,16 @@ studybuddy-14days/
 ├── app.py
 ├── main.py
 ├── day06_main.py
+│
 ├── day08_loader_test.py
 ├── day08_chain_test.py
 ├── day09_embedding_test.py
 ├── day09_kb_test.py
+├── day10_chroma_test.py
+├── day10_duplicate_test.py
+├── day10_search_test.py
+├── day10_k_comparison.py
+├── day10_mmr_test.py
 │
 ├── studybuddy/
 │   ├── __init__.py
@@ -131,30 +104,85 @@ studybuddy-14days/
 │   ├── day06.md
 │   ├── day07.md
 │   ├── day08.md
-│   └── day09.md
+│   ├── day09.md
+│   └── day10.md
 │
+├── chroma_db/
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
+Note: `chroma_db/` is generated locally and excluded from GitHub through `.gitignore`.
+
+## 🧠 Day 09 – Text Splitting and Embeddings
+
+Implemented text splitting using `RecursiveCharacterTextSplitter`.
+
+Experimented with chunk sizes:
+
+| Chunk Size | Chunks Created |
+|---|---:|
+| 300 | 5 |
+| 1000 | 2 |
+| 2000 | 2 |
+
+Used `all-MiniLM-L6-v2` to generate 384-dimensional embeddings.
+
+Compared cosine similarity between related AI sentences and unrelated topics to understand semantic similarity.
+
+## 🗄️ Day 10 – ChromaDB and Semantic Search
+
+Integrated ChromaDB with LangChain to store document embeddings persistently.
+
+Implemented:
+
+- `split_docs()` – splits documents into chunks.
+- `get_embeddings()` – loads the embedding model.
+- `build_index()` – creates the vector database and avoids duplicate indexing when the collection is already populated.
+- `get_retriever()` – retrieves relevant documents.
+
+### Experiments
+
+**Duplicate prevention**
+
+| Test | Stored Chunks |
+|---|---:|
+| First run | 2 |
+| Second run | 2 |
+
+**k comparison**
+
+| Setting | Results |
+|---|---:|
+| k=2 | 2 |
+| k=6 | 2 |
+
+Only two chunks were available in the current collection.
+
+**Similarity vs MMR**
+
+Both retrieval methods returned the PDF and TXT source documents in this experiment.
+
+Learned how semantic retrieval works and how MMR attempts to improve result diversity.
+
 ## ⚙️ Installation and Setup
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Sallavuddin-Bongu/studybuddy-14days.git
 cd studybuddy-14days
 ```
 
-### 2. Create Virtual Environment
+### 2. Create virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 3. Activate Virtual Environment
+### 3. Activate virtual environment
 
 Windows PowerShell:
 
@@ -162,59 +190,59 @@ Windows PowerShell:
 .venv\Scripts\Activate.ps1
 ```
 
-### 4. Install Dependencies
+### 4. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 5. Configure Environment Variables
+### 5. Configure environment variables
 
-Create a `.env` file and configure the required API keys and provider settings.
+Create a `.env` file using `.env.example` as a reference.
 
-Never commit your `.env` file or expose API keys publicly.
+Add the required API keys and provider settings.
 
-### 6. Run the Streamlit Application
+Never upload `.env` to GitHub.
+
+### 6. Run the application
 
 ```bash
 python -m streamlit run app.py
 ```
 
-## 🧠 Day 9 Embedding Experiment
+## 📈 Learning Outcomes
 
-**Embedding model:** `all-MiniLM-L6-v2`
+Through this challenge, I am learning:
 
-**Embedding dimensions:** 384
+- Working with Large Language Models.
+- Prompt engineering and system prompts.
+- Building reusable LangChain pipelines.
+- Generating structured AI outputs.
+- Loading and processing documents.
+- Text chunking and embedding generation.
+- Building persistent vector databases.
+- Performing semantic search and retrieval.
+- Developing AI applications using Streamlit.
 
-Example cosine similarity results:
+## 🚀 Future Improvements
 
-| Sentence Pair | Similarity |
-|---|---:|
-| Machine Learning vs Deep Learning | 0.6323 |
-| AI vs Machine Learning | 0.5964 |
-| AI vs Deep Learning | 0.4796 |
-| Apples vs Football | 0.0073 |
+- Improve document retrieval accuracy.
+- Add more study materials to the knowledge base.
+- Experiment with larger document collections.
+- Improve MMR retrieval diversity.
+- Integrate document-based question answering.
+- Complete the remaining four challenge days.
 
-Related AI sentences generally achieved higher similarity scores than unrelated sentences.
-
-## 🎯 Project Goal
-
-To build a practical AI-powered learning assistant that combines LLMs, document processing, structured outputs, embeddings, and semantic search to improve the student learning experience.
-
-## 📈 Challenge Progress
-
-**9 / 14 Days Completed**
-
-Five more days of development and learning remain!
-
-## 👨‍💻 Developer
+## 👨‍💻 Author
 
 **B. Sallavuddin**
 
-GitHub: [Sallavuddin-Bongu](https://github.com/Sallavuddin-Bongu)
+B.Tech – Computer Science and Engineering (Data Science)
 
-Project Repository: [StudyBuddy – 14 Days AI Challenge](https://github.com/Sallavuddin-Bongu/studybuddy-14days)
+[GitHub Profile](https://github.com/Sallavuddin-Bongu)
 
 ---
 
-*Built with curiosity, consistency, and a passion for AI.*
+⭐ If you find this project interesting, consider giving it a star!
+
+**#14DaysAIChallenge #StudyBuddy #ArtificialIntelligence #LangChain #Python #GenAI**
