@@ -1,4 +1,4 @@
-
+from studybuddy.rag import rag_chain
 import streamlit as st
 
 from studybuddy.chains import (
@@ -90,6 +90,38 @@ persona = st.sidebar.selectbox(
 )
 
 topic = st.sidebar.text_input("Enter a topic")
+# Day 11 - Ask My Notes
+mode = st.sidebar.radio(
+    "Choose Study Mode",
+    ["Study Chat", "Ask My Notes"]
+)
+
+if mode == "Ask My Notes":
+    st.subheader("Ask My Notes")
+    st.write("Ask questions based on your uploaded study notes.")
+
+    question = st.text_input("Enter your question")
+
+    if st.button("Find Answer"):
+        if question.strip():
+            try:
+                with st.spinner("Searching your notes..."):
+                    result = rag_chain(question.strip())
+
+                st.subheader("Answer")
+                st.write(result["answer"])
+
+                with st.expander("View Sources"):
+                    for source in result["sources"]:
+                        st.write(
+                            f"File: {source['source']} | "
+                            f"Page: {source['page']}"
+                        )
+
+            except Exception as e:
+                st.error(f"RAG failed: {e}")
+
+    st.stop()
 
 
 # ---------- EXPLAIN BUTTON ----------

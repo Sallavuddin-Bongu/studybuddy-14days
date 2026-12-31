@@ -245,4 +245,25 @@ B.Tech – Computer Science and Engineering (Data Science)
 
 ⭐ If you find this project interesting, consider giving it a star!
 
+
+## Day 11 – RAG (Retrieval-Augmented Generation)
+
+- Built `studybuddy/rag.py` with a RAG chain.
+- Connected ChromaDB retrieval with the Ollama LLM.
+- Retrieved relevant study-note passages.
+- Added source filenames and page information.
+- Tested five answerable and two unanswerable questions.
+- Confirmed unsupported questions return "I don't know."
+- Added Ask My Notes mode to the Streamlit application.
+
+### Day 11 Features
+- Context-based question answering
+- Semantic retrieval using ChromaDB
+- Source and page information
+- Honest unknown-answer handling
+- Streamlit Ask My Notes interface
+
+**StudyBuddy v0.2 completed!**
+
+
 **#14DaysAIChallenge #StudyBuddy #ArtificialIntelligence #LangChain #Python #GenAI**
