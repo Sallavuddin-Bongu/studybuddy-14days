@@ -266,4 +266,42 @@ B.Tech – Computer Science and Engineering (Data Science)
 **StudyBuddy v0.2 completed!**
 
 
+## Day 12 – n8n Workflow Automation
+
+### Objective
+Learn visual workflow automation using n8n and integrate an AI model.
+
+### Workflow
+Manual Trigger → HTTP Request → Edit Fields → Basic LLM Chain
+
+### Tools Used
+- n8n Cloud
+- Wikipedia REST API
+- Google Gemini
+- JSON
+
+### Implementation
+- Created a manual workflow trigger.
+- Fetched Artificial Intelligence information using the Wikipedia API.
+- Extracted the title and content using Edit Fields.
+- Used n8n expressions: `{{ $json.title }}` and `{{ $json.extract }}`.
+- Connected Google Gemini to Basic LLM Chain.
+- Generated exactly 3 study bullet points from the extracted content.
+- Exported the workflow as JSON.
+
+### Concepts Learned
+- **Trigger:** Starts a workflow.
+- **Node:** Performs an individual workflow task.
+- **JSON Item:** Transfers structured data between nodes.
+- **Expression:** Dynamically accesses data from previous nodes.
+
+### Project Files
+- `n8n/day12-intro-workflow.json`
+- `daily/day12.md`
+
+### Outcome
+Successfully built and executed a four-node AI automation workflow using n8n and Google Gemini.
+
+**Status: Completed**
+
 **#14DaysAIChallenge #StudyBuddy #ArtificialIntelligence #LangChain #Python #GenAI**

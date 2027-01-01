@@ -1,0 +1,155 @@
+{
+  "name": "StudyBuddy - Day 12 Intro Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "38fe0eb7-e01e-4cd2-a41a-890bc714398e",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Artificial_intelligence",
+        "options": {}
+      },
+      "id": "126ff413-ec22-47a8-8aa5-5bcafe3e3ce0",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "abcacb59-f025-40f7-8750-17b053f29097",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "3fb3f1a2-3e55-4c65-9849-93c1ad489058",
+              "name": "extract",
+              "value": "={{ $json.extract}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "52156641-74bf-45de-ba12-512d02c4f8c5",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        416,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Create exactly 3 simple study bullet points for StudyBuddy.\n\nTopic: {{ $json.title }}\n\nContent: {{ $json.extract }}",
+        "batching": {}
+      },
+      "id": "b9597e92-1c23-4e20-ad1d-5ebf24c47df3",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        640,
+        -48
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        576,
+        160
+      ],
+      "id": "c87d604c-d9f9-401d-af68-3c3a9ab4eae4",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ec3b852a-d1b6-47f3-8d84-32cb84a6ad80",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8a7e37b2a922f0fd1ef8d44a6860647497481209aa5beb6a89b41163a5d0a2bf"
+  },
+  "nodeGroups": [],
+  "id": "ZdZ1qL3V4uZQHk9p",
+  "tags": []
+}
