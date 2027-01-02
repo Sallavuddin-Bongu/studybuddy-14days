@@ -1,0 +1,211 @@
+{
+  "name": "StudyBuddy - Day 13 AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "85baa02d-422d-47e1-b33e-5bc4b24833d8",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "f10e44e2-22e9-4043-b0b1-85cee2236fdf"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are StudyBuddy, a friendly and helpful AI learning assistant.\n\nYour responsibilities:\n1. Help students understand technical topics in simple language.\n2. Give short, clear and accurate answers.\n3. Use Wikipedia when you need to find factual information.\n4. Use Calculator when solving mathematical problems.\n5. Remember the student's previously mentioned study topic using conversation memory.\n6. Never invent facts or pretend you used a tool when you did not.\n7. Always answer the student's latest message. When they ask you to use a tool (for example Calculator), call that tool and show its result.\n\nYour personality:\n- Be friendly and patient.\n- Keep answers concise.\n- Explain concepts with simple examples.\n- End every answer with a short check-your-understanding question."
+        }
+      },
+      "id": "c64cc9a1-b87c-47f7-b37d-444a8033f4fe",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "66aa88a0-ec47-4998-bbde-bc84fb57ae9c",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "studybuddy-day13-clean"
+      },
+      "id": "23d553ce-b9ca-400a-a849-6a42798984e6",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b78fc609-628a-4df6-acef-df0a904ce545",
+      "name": "Calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        384,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Look up a topic on Wikipedia. Input is the exact Wikipedia article title (for example \"Alan Turing\"). Returns the intro text of the article.",
+        "url": "https://en.wikipedia.org/w/api.php",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "action",
+              "value": "query"
+            },
+            {
+              "name": "prop",
+              "value": "extracts"
+            },
+            {
+              "name": "exintro",
+              "value": "1"
+            },
+            {
+              "name": "explaintext",
+              "value": "1"
+            },
+            {
+              "name": "redirects",
+              "value": "1"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            },
+            {
+              "name": "titles",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('title', 'Exact Wikipedia article title, e.g. Alan Turing') }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "StudyBuddy/1.0 (n8n workflow; learning project)"
+            }
+          ]
+        },
+        "options": {},
+        "optimizeResponse": true,
+        "dataField": "query"
+      },
+      "id": "6161be49-fb33-4806-a7a9-5a3a07bc5341",
+      "name": "wikipedia",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        496,
+        208
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "53542bac-01cc-4685-884e-f68c5783634c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8a7e37b2a922f0fd1ef8d44a6860647497481209aa5beb6a89b41163a5d0a2bf"
+  },
+  "nodeGroups": [],
+  "id": "yZlnCzcFCI8vs7Fl",
+  "tags": []
+}
