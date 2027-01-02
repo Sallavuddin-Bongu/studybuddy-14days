@@ -304,4 +304,48 @@ Successfully built and executed a four-node AI automation workflow using n8n and
 
 **Status: Completed**
 
+## Day 13 – StudyBuddy AI Agent (v0.3)
+
+Built an AI-powered StudyBuddy Agent using n8n that can understand student messages, remember conversation context, and automatically select tools.
+
+### Features
+- Chat Trigger to start conversations.
+- Google Gemini Chat Model for AI responses.
+- Simple Memory with context window length of 5.
+- Calculator tool for mathematical calculations.
+- Wikipedia tool for factual information.
+- Custom StudyBuddy system message with a friendly teaching personality.
+- Automatically selects tools based on user requests.
+
+### Workflow Architecture
+
+Chat Trigger → AI Agent
+
+AI Agent connections:
+- Google Gemini Chat Model
+- Simple Memory
+- Calculator
+- Wikipedia
+
+### Testing
+| Test | Expected Result | Status |
+|---|---|---|
+| Study topic | Data Structures | Completed |
+| Wikipedia search | Alan Turing facts | Tested |
+| Calculator | 245 × 18 + 120 = 4530 | Successful |
+| Memory | Recall Data Structures | Successful |
+
+### Key Learnings
+- Understanding AI Agents and tool selection.
+- Connecting tools to an AI Agent.
+- Maintaining conversation context with Simple Memory.
+- Difference between fixed workflows and AI Agents.
+
+### Project Version
+**StudyBuddy v0.3 – AI Agent with Memory and Tools**
+
+Workflow: `n8n/day13-studybuddy-agent.json`
+
+Documentation: `daily/day13.md`
+
 **#14DaysAIChallenge #StudyBuddy #ArtificialIntelligence #LangChain #Python #GenAI**
